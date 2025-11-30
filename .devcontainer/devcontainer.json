@@ -1,0 +1,31 @@
+// https://containers.dev/implementors/json_reference/
+{
+    "name": "STM32 Cube Docker Init",
+    "image": "xanderhendriks/stm32cube:init",
+    "userEnvProbe": "interactiveShell",
+    "containerEnv": {
+        "WAYLAND_DISPLAY": "${localEnv:WAYLAND_DISPLAY}",
+        "XDG_RUNTIME_DIR": "/tmp"
+    },
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+    "workspaceFolder": "/workspace",
+    "containerUser": "user",
+    "mounts": [
+        // Display
+        "source=${env:XDG_RUNTIME_DIR}/${env:WAYLAND_DISPLAY},target=/tmp/${env:WAYLAND_DISPLAY},type=bind,consistency=cached",
+        // cube extension bundle
+        "source=${localWorkspaceFolder}/.local/share,target=/home/user/.local/share,type=bind,consistency=cached",
+    ],
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash",
+                "cmake.configureOnOpen": false,
+                "cmake.cmakePath": "cube-cmake"
+            },
+            "extensions": [
+                "stmicroelectronics.stm32-vscode-extension"
+            ]
+        }
+    }
+}
