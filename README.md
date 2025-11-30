@@ -12,7 +12,7 @@ To update the image `xanderhendriks/stm32cube-extension`, execute the following 
 
 ```bash
 rm -r .local/share/*
-docker build -t xanderhendriks/stm32cubeclt:init .
+docker build -t xanderhendriks/stm32cube-extension:init .
 ```
 
 Now run the docker image with the devcontainer to get the stm32cube extension and its bundles installed. This will populate the .local/share/ directory again which will be included inside the docker image.
@@ -20,7 +20,7 @@ Now run the docker image with the devcontainer to get the stm32cube extension an
 To create the updated docker run:
 
 ```bash
-docker build -t xanderhendriks/stm32cubeclt:<version> .
+docker build -t xanderhendriks/stm32cube-extension:<version> .
 ```
 
 To push it to the docker hub:
@@ -65,27 +65,27 @@ To see how to use this docker image in a github ci pipeline have a look at [stm3
 ## STM32 Cube Extension tool versions
 
 ### STMCubeMX
-STMCubeMX: 6.16.0
+- STMCubeMX: 6.16.0
 
 ### STMCUFinder
-STMCUFinder: 6.1.0
+- STMCUFinder: 6.1.0
 
 ### Cube extension bundles
-adoptium-jre: 17.0.15+6.st.1
-cmake: 4.0.1+st.3
-cube-cmsis-scanner: 1.1.3
-cube-code-doc: 0.0.5+st.1
-cube-code-manifest: 1.0.6+st.1
-gnu-gdb-for-stm32: 13.3.1+st.10
-gnu-tools-for-stm32-13_3_1-description: 1.0.1+st.1
-gnu-tools-for-stm32: 13.3.1+st.9
-ninja: 1.13.1+st.1
-node: 20.19.4+st.1
-pack-manager-snapshot: 2025.8.6
-pack-manager: 0.3.12
-programmer: 2.20.0
-rtos-proxy: 0.17.0+st.3
-st-arm-clangd: 19.1.2+st.3
-stlink-gdbserver: 7.11.0+st.1
-stlink-server: 2.1.1+st.7
-stlink-upgrader: 3.16.8+st.3
+- adoptium-jre: 17.0.15+6.st.1
+- cmake: 4.0.1+st.3
+- cube-cmsis-scanner: 1.1.3
+- cube-code-doc: 0.0.5+st.1
+- cube-code-manifest: 1.0.6+st.1
+- gnu-gdb-for-stm32: 13.3.1+st.10
+- gnu-tools-for-stm32-13_3_1-description: 1.0.1+st.1
+- gnu-tools-for-stm32: 13.3.1+st.9
+- ninja: 1.13.1+st.1
+- node: 20.19.4+st.1
+- pack-manager-snapshot: 2025.8.6
+- pack-manager: 0.3.12
+- programmer: 2.20.0
+- rtos-proxy: 0.17.0+st.3
+- st-arm-clangd: 19.1.2+st.3
+- stlink-gdbserver: 7.11.0+st.1
+- stlink-server: 2.1.1+st.7
+- stlink-upgrader: 3.16.8+st.3
